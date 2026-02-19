@@ -131,18 +131,32 @@ function atualizarGraficos(profissionais, servicos) {
   if (graficoProfissionais) graficoProfissionais.destroy();
   if (graficoServicos) graficoServicos.destroy();
 
+  // Se estiver vazio, adiciona placeholder
+  if (Object.keys(profissionais).length === 0) {
+    profissionais = { "Sem dados": 0 };
+  }
+
+  if (Object.keys(servicos).length === 0) {
+    servicos = { "Sem dados": 0 };
+  }
+
   graficoProfissionais = new Chart(ctx1, {
     type: "bar",
     data: {
       labels: Object.keys(profissionais),
       datasets: [{
+        label: "Faturamento (R$)",
         data: Object.values(profissionais),
         backgroundColor: "#9aff3d",
         borderRadius: 8
       }]
     },
     options: {
-      plugins: { legend: { display: false } }
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
     }
   });
 
@@ -157,6 +171,7 @@ function atualizarGraficos(profissionais, servicos) {
     }
   });
 }
+
 
 // =============================
 // CANCELAR
